@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kontak sejarah</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <style>
+    body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+                  url("foto/alfatih.jpg");
+}
+
+.banner {
+  background: linear-gradient(to right, #4b6cb7, #182848) url("foto/foto1.jpeg");
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+#jam {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.menu {
+  background: #333;
+  text-align: center;
+}
+
+.menu a {
+  color: white;
+  padding: 14px 20px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #555;
+}
+
+.content {
+  padding: 30px;
+  background: rgb(255, 238, 192);
+  margin: 20px;
+  border-radius: 8px;
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: 250px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.form {
+  max-width: 400px;
+  margin: auto;
+}
+
+.form input, .form textarea, .form button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="banner">
+  <h1>Form Sejarah Alfatih</h1>
+  <div id="jam"></div>
+</header>
+
+<nav class="menu">
+<a href="index.html">Home</a>
+  <a href="galeri.html">galeri</a>
+  <a href="TentangSejarah.html">TentangSejarah</a>
+  <a href="kontak.html">Kontak</a>
+</nav>
+
+<main class="content">
+  <form method="post" action="">
+        <table align="center" border="1" cellspacing="10">
+            <tr>
+                <td>NIM</td>
+                <td>
+                    <input type="text" name="NIM" required placeholder="Masukkan NIM Anda">
+                </td>
+            </tr>
+
+            <tr>
+                <td>NAMA</td>
+                <td>
+                    <input type="text" name="NAMA" required placeholder="Masukkan Nama Anda">
+                </td>
+            </tr>
+
+            <tr>
+                <td>PASSWORD</td>
+                <td>
+                    <input type="text" name="NAMA" required placeholder="Masukkan Password Anda">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td>
+                   <input type="text" name="NAMA" required placeholder="Masukkan Emaii Anda">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Alamat</td>
+                <td>
+                    <textarea cols="40" rows="3"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td>KOTA</td>
+                <td>
+                    <select name="KOTA">
+                        <option>PILIH KOTA</option>
+                        <option>CENGKARENG</option>
+                        <option>KOSAMBI</option>
+                        <option>CAKUNG</option>
+                        <option>LEBAK WANGI</option>
+                        <option>PONDOK RANJI</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>JENIS KELAMIN</td>
+                <td>
+                    <input type="radio" name="JK"> Laki-Laki
+                    <input type="radio" name="JK"> Perempuan
+                </td>
+            </tr>
+
+            <tr>
+                <td>TANGGAL LAHIR</td>
+                <td>
+                    <input type="date" name="tgl">
+                </td>
+            </tr>
+
+            <tr>
+                <td>JURUSAN</td>
+                <td>
+                    <select size="3">
+                        <option>FAKULTAS HUKUM</option>
+                        <option>FAKULTAS TEKNIK</option>
+                        <option>FAKULTAS HADIST</option>
+                        <option>FAKULTAS INFORMATIKA</option>
+                        <option>FAKULTAS INFORMASI</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>HOBBY</td>
+                <td>
+                    <input type="checkbox"> Berenang <br>
+                    <input type="checkbox"> Skateboard <br>
+                    <input type="checkbox"> Game
+                </td>
+            </tr>
+
+            <tr>
+                <td>Upload File</td>
+                <td>
+                    <input type="file">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="KIRIM">
+                    <input type="reset" value="BATAL">
+                </td>
+            </tr>
+        </table>
+    </form>
+</main>
+
+<footer>
+<p>© 2025 Muhammad Hanai Ridwan | NIM: 251011700986 | Kelas:  01 SIFP 014</p></footer>
+<script>
+  function updateJam() {
+    const now = new Date();
+    const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+                   "Juli","Agustus","September","Oktober","November","Desember"];
+
+    document.getElementById("jam").innerHTML =
+      hari[now.getDay()] + ", " +
+      now.getDate() + " " +
+      bulan[now.getMonth()] + " " +
+      now.getFullYear() + "<br>" +
+      now.toLocaleTimeString("id-ID");
+  }
+  setInterval(updateJam, 1000);
+  updateJam();
+</script>
+
+</body>
+</html>
